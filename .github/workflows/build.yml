@@ -1,0 +1,37 @@
+name: base-diaria
+
+on:
+  schedule:
+    - cron: "17 6 * * *"  # 03:17 BRT — fora do horário de pico do GitHub
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Gerar base unificada
+        run: python3 build_base.py
+
+      - name: Publicar release diário
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Base diária de radares e lombadas
+          body: |
+            Base nacional unificada (radares + lombadas) gerada automaticamente todo dia.
+            Dados ODbL 1.0 — © colaboradores do OpenStreetMap (openstreetmap.org/copyright).
+            Fonte: projeto Pardal (github.com/Murkiriel/pardal).
+          files: |
+            radares_brasil.json
+            radares_brasil.meta.json
+          prerelease: false
+          make_latest: true
