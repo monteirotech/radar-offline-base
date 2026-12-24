@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "keys": [
+    {
+      "sha256": "8cff141e92b5996129f232847beaaf63bfd34a4388accc077b4a1f65e73474d7",
+      "label": "Gabriel — chave mestra",
+      "revoked": false,
+      "created_at": "2026-12-24"
+    }
+  ]
+}

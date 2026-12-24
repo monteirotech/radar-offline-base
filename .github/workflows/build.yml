@@ -33,5 +33,6 @@ jobs:
           files: |
             radares_brasil.json
             radares_brasil.meta.json
+            keys.json
           prerelease: false
           make_latest: true

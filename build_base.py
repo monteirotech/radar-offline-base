@@ -146,6 +146,12 @@ def main():
         "license": "ODbL 1.0 — © colaboradores do OpenStreetMap",
     }
     (ROOT / "radares_brasil.meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    # chaves de ativação do app (só hashes — seguro publicar)
+    import shutil
+    keys_src = ROOT / "licencas" / "keys.json"
+    if keys_src.exists():
+        shutil.copy2(keys_src, ROOT / "keys.json")
+        print("keys.json copiado para release")
     print(f"{len(radares)} radares + {len(lombadas)} lombadas = {len(merged)} pontos ({len(payload) // 1024} KB)")
 
 
