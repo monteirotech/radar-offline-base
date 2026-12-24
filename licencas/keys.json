@@ -6,6 +6,12 @@
       "label": "Gabriel — chave mestra",
       "revoked": false,
       "created_at": "2026-12-24"
+    },
+    {
+      "sha256": "c61935e0515a1a4b7b3c5e40af6a5758d24130aab29f0a7754e58ece1315cb8b",
+      "label": "teste-pipeline-delete",
+      "revoked": false,
+      "created_at": "2026-12-24"
     }
   ]
 }
