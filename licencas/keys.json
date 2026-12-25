@@ -12,6 +12,12 @@
       "label": "teste-pipeline-delete",
       "revoked": true,
       "created_at": "2026-12-24"
+    },
+    {
+      "sha256": "cf81def93feb27d2d6497323c106aa81bf5dbb4516528167f613bf4c1a7e7c75",
+      "label": "iPhone17promax",
+      "revoked": false,
+      "created_at": "2026-12-25"
     }
   ]
 }
