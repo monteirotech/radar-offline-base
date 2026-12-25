@@ -18,6 +18,13 @@
       "label": "iPhone17promax",
       "revoked": false,
       "created_at": "2026-12-25"
+    },
+    {
+      "sha256": "b6f018fba0c3ecc415efbd230c49ca9b672a407a095af1951b3244e177c8cb9d",
+      "label": "teste-v2-delete",
+      "revoked": false,
+      "created_at": "2026-12-25",
+      "expira_em": "2027-01-01"
     }
   ]
 }
