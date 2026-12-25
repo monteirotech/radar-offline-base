@@ -32,6 +32,13 @@
       "revoked": true,
       "created_at": "2026-12-25",
       "expira_em": "2026-12-24"
+    },
+    {
+      "sha256": "36443c39bc797cd513e04904426f32667a8a5f3e1706f26c4ed3666ff3be2d7f",
+      "label": "teste-renovacao-delete",
+      "revoked": false,
+      "created_at": "2026-12-25",
+      "expira_em": "2026-12-24"
     }
   ]
 }
