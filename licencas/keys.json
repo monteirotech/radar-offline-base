@@ -25,6 +25,13 @@
       "revoked": false,
       "created_at": "2026-12-25",
       "expira_em": "2027-01-01"
+    },
+    {
+      "sha256": "90b874f16accc490bc0b5ba2b14ea89cfaaa3ac363da1771fb963c5d4bd7eeb2",
+      "label": "teste-vencida-delete",
+      "revoked": false,
+      "created_at": "2026-12-25",
+      "expira_em": "2026-12-24"
     }
   ]
 }
