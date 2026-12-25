@@ -91,6 +91,53 @@ def load_radares():
     return radares
 
 
+def load_escolas():
+    """Zonas escolares do OpenStreetMap: hazard=school_zone quando existe
+    (raro no Brasil) + amenity=school como proxy da área escolar.
+    Fail-soft: se a Overpass falhar, avisa e segue sem escolas — nunca
+    derruba a base principal por causa delas."""
+    query = (
+        '[out:json][timeout:240];'
+        'area["ISO3166-1"="BR"]->.br;'
+        '(node["hazard"="school_zone"](area.br);'
+        'node["amenity"="school"](area.br););'
+        'out body 60000;'
+    )
+    escolas = []
+    try:
+        import urllib.parse
+        url = "https://overpass-api.de/api/interpreter?data=" + urllib.parse.quote(query)
+        payload = fetch(url, timeout=280)
+        data = json.loads(payload.decode("utf-8"))
+        vistos = []
+        for el in data.get("elements", []):
+            if el.get("type") != "node":
+                continue
+            lat, lon = el.get("lat"), el.get("lon")
+            if lat is None or lon is None:
+                continue
+            # dedupe por proximidade (~50 m): escola + zona escolar no mesmo ponto
+            if any(abs(lat - la) < 0.0005 and abs(lon - lo) < 0.0005 for la, lo in vistos):
+                continue
+            vistos.append((lat, lon))
+            nome = (el.get("tags") or {}).get("name") or "Área escolar"
+            payload_id = json.dumps({"id": el.get("id"), "lat": lat, "lon": lon}, sort_keys=True).encode()
+            escolas.append({
+                "id": "escola-" + hashlib.sha1(payload_id).hexdigest()[:14],
+                "kind": "escolar",
+                "name": "Área escolar",
+                "latitude": round(float(lat), 6),
+                "longitude": round(float(lon), 6),
+                "speedLimit": 0,
+                "direction": -1,
+                "source": "OSM/" + nome[:40],
+            })
+    except Exception as exc:
+        print(f"aviso: zonas escolares indisponíveis ({exc}); seguindo sem elas")
+    print(f"zonas escolares: {len(escolas)}")
+    return escolas
+
+
 def load_lombadas():
     lombadas = []
     seen_cells = set()
@@ -134,7 +181,8 @@ def load_lombadas():
 def main():
     radares = load_radares()
     lombadas = load_lombadas()
-    merged = radares + lombadas
+    escolas = load_escolas()
+    merged = radares + lombadas + escolas
     payload = json.dumps(merged, ensure_ascii=False, separators=(",", ":"))
     (ROOT / "radares_brasil.json").write_text(payload, encoding="utf-8")
     generated = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -143,6 +191,7 @@ def main():
         "count": len(merged),
         "radares": len(radares),
         "lombadas": len(lombadas),
+        "escolas": len(escolas),
         "license": "ODbL 1.0 — © colaboradores do OpenStreetMap",
     }
     (ROOT / "radares_brasil.meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
